@@ -1,0 +1,108 @@
+﻿@model BE.Models.ViewModel.AccountIndexVM
+
+@{
+    ViewBag.Title = "Cập nhật thông tin & Đổi mật khẩu";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Cập nhật thông tin</h2>
+
+@using (Html.BeginForm("UpdateProfile", "Account", FormMethod.Post, new { @class = "form-horizontal" }))
+{
+    @Html.AntiForgeryToken()
+
+    @Html.HiddenFor(m => m.Profile.CustomerID)
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Profile.Username, new { @class = "control-label col-md-2" })
+        <div class="col-md-6">
+            @Html.TextBoxFor(m => m.Profile.Username, new { @class = "form-control", @readonly = "readonly" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Profile.CustomerName, new { @class = "control-label col-md-2" })
+        <div class="col-md-6">
+            @Html.TextBoxFor(m => m.Profile.CustomerName, new { @class = "form-control", @readonly = "readonly" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Profile.CustomerPhone, new { @class = "control-label col-md-2" })
+        <div class="col-md-6">
+            @Html.TextBoxFor(m => m.Profile.CustomerPhone, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Profile.CustomerPhone)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Profile.CustomerEmail, new { @class = "control-label col-md-2" })
+        <div class="col-md-6">
+            @Html.TextBoxFor(m => m.Profile.CustomerEmail, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Profile.CustomerEmail)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Profile.CustomerAddress, new { @class = "control-label col-md-2" })
+        <div class="col-md-6">
+            @Html.TextBoxFor(m => m.Profile.CustomerAddress, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Profile.CustomerAddress)
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            <input type="submit" value="Hoàn thành" class="btn btn-success" />
+            @Html.ActionLink("Hủy", "ProfileInfo", "Account", null, new { @class = "btn btn-default" })
+        </div>
+    </div>
+}
+
+<hr />
+
+<h2>Đổi mật khẩu</h2>
+
+@using (Html.BeginForm("ChangePassword", "Account", FormMethod.Post, new { @class = "form-horizontal" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.ChangePassword.CurrentPassword, new { @class = "control-label col-md-2" })
+        <div class="col-md-6">
+            @Html.PasswordFor(m => m.ChangePassword.CurrentPassword, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.ChangePassword.CurrentPassword)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.ChangePassword.NewPassword, new { @class = "control-label col-md-2" })
+        <div class="col-md-6">
+            @Html.PasswordFor(m => m.ChangePassword.NewPassword, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.ChangePassword.NewPassword)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.ChangePassword.ConfirmPassword, new { @class = "control-label col-md-2" })
+        <div class="col-md-6">
+            @Html.PasswordFor(m => m.ChangePassword.ConfirmPassword, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.ChangePassword.ConfirmPassword)
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            <input type="submit" value="Đổi mật khẩu" class="btn btn-danger" />
+        </div>
+    </div>
+}
+
+@if (TempData["ProfileMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["ProfileMessage"]</div>
+}
+@if (TempData["ChangePwdMessage"] != null)
+{
+    <div class="alert alert-info">@TempData["ChangePwdMessage"]</div>
+}

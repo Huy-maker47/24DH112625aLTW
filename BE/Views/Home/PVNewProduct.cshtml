@@ -1,0 +1,131 @@
+﻿@model BE.Models.ViewModel.HomeProductVM
+@using PagedList.Mvc
+
+<link rel="stylesheet" type="text/css" href="~/Content/MyStyle/CustomerHome.css" />
+
+@if (Model != null && Model.NewProducts != null && Model.NewProducts.Any())
+{
+    <style>
+        .list-container {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 16px;
+            padding: 0;
+            list-style: none;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* match featured product sizes */
+        .lproduct-item {
+            flex: 0 0 220px; /* same fixed card width as featured */
+            margin: 0;
+        }
+
+        .product-card {
+            display: flex;
+            flex-direction: column;
+            height: 340px; /* same card height as featured */
+            background: #fff;
+            border: 1px solid #e6e6e6;
+            border-radius: 8px;
+            padding: 12px;
+            box-sizing: border-box;
+            text-decoration: none;
+            color: inherit;
+            transition: box-shadow .15s ease, transform .12s ease;
+        }
+
+            .product-card:hover {
+                box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+                transform: translateY(-4px);
+            }
+
+            .product-card img {
+                width: 100%;
+                height: 150px; /* same image height as featured */
+                object-fit: cover;
+                border-radius: 4px;
+            }
+
+        .card-body {
+            display: flex;
+            flex-direction: column;
+            margin-top: 10px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .productPrice {
+            font-weight: 700;
+            color: #d9534f;
+            margin: 6px 0;
+        }
+
+        .prodName {
+            font-size: 0.95rem;
+            color: #333;
+            margin: 0 0 6px;
+            line-height: 1.2;
+            display: -webkit-box;
+            -webkit-line-clamp: 2; /* same clamp as featured (2 lines) */
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-height: 2.4em;
+        }
+
+        .prodSale {
+            color: #555;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .prodFooter {
+            margin-top: auto; /* keep "Đã bán" anchored to bottom */
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        /* ensure anchor fills the card */
+        .product-card > img,
+        .product-card > .card-body {
+            display: block;
+        }
+    </style>
+
+    <section class="container-fluid listProduct">
+        <h2>Sản phẩm mới</h2>
+        <ul class="list-container">
+            @foreach (var product in Model.NewProducts)
+            {
+                <li class="lproduct-item">
+                    <a class="product-card" href="@Url.Action("ProductDetail", "Home", new { id = product.ProductID })" title="@product.ProductName">
+                        <img src="@Html.DisplayFor(modelItem => product.ProductImage)" alt="@product.ProductName" />
+                        <div class="card-body">
+                            <p class="productPrice">@Html.DisplayFor(modelItem => product.ProductPrice)</p>
+                            <p class="prodName">@Html.DisplayFor(modelItem => product.ProductName)</p>
+
+                            <div class="prodFooter">
+                                <p class="prodSale">Đã bán: &nbsp;@Html.DisplayFor(modelItem => product.OrderDetail.Count)</p>
+                            </div>
+                        </div>
+                    </a>
+                </li>
+            }
+        </ul>
+    </section>
+
+    <div class="pagination-container">
+        @Html.PagedListPager(Model.NewProducts, page => Url.Action("Index", new
+        {
+            page,
+            searchTerm = Model.SearchTerm
+        }))
+    </div>
+}
+else
+{
+    <p>Không tìm được sản phẩm nào phù hợp.</p>
+}

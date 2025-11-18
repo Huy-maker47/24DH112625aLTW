@@ -1,0 +1,124 @@
+﻿@model BE.Models.ViewModel.Cart
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .shoppingcart {
+        background-color: ghostwhite;
+    }
+
+    .cart-section {
+        background-color: white;
+        border: 1px groove #ffffff;
+        border-radius: 10px;
+        padding: 10px 5px;
+        margin: 10px;
+    }
+
+    .cart-button {
+        width: 250px;
+        border: 1px solid #808080;
+        margin: 5px;
+    }
+
+    .shoppingcart tr {
+        font-size: smaller;
+    }
+</style>
+
+<script language="JavaScript">
+    function cartUpdateQuantity(id, newQuantity) {
+        if (newQuantity < 1) return;
+        const form = document.createElement('form');
+        form.method = 'post';
+        form.action = '@Url.Action("UpdateQuantity", "Cart")';
+
+        const idInput = document.createElement('input');
+        idInput.type = 'hidden';
+        idInput.name = 'id';
+        idInput.value = id;
+        form.appendChild(idInput);
+
+        const quantityInput = document.createElement('input');
+        quantityInput.type = 'hidden';
+        quantityInput.name = 'quantity';
+        quantityInput.value = newQuantity;
+        form.appendChild(quantityInput);
+
+        document.body.appendChild(form);
+        form.submit();
+    }
+</script>
+@* DÒNG 68 *@
+<div id="giohang" class="shoppingcart">
+    @* DÒNG 69 *@
+    @if (!Model.Items.Any())
+    {
+        <p>Bạn chưa có sản phẩm nào trong giỏ.</p>
+    }
+    else
+    {
+        @* DÒNG 73 *@
+        <div class="col-md-9 cart-section">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th colspan="2">Sản phẩm</th>
+                        <th>Số lượng</th>
+                        <th>Đơn giá</th>
+                        <th>Thành tiền</th>
+                        <th>
+                            Thao tác
+                            <a href="@Url.Action("ClearCart", "Cart", null)">
+                            </a>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td><img src="@item.ProductImage" alt="@item.ProductName" style="max-height:80px;" /></td>
+                            <td>@item.ProductName</td>
+                            <td>
+                                @using (Html.BeginForm("UpdateQuantity", "Cart", FormMethod.Post))
+                                {
+                                    <input type="hidden" name="id" value="@item.ProductID" />
+                                    <button type="button" style="width: 20px;" onclick="cartUpdateQuantity(@item.ProductID, @item.Quantity - 1)">-</button>
+                                    <input type="number" name="quantity" value="@item.Quantity" style="max-width: 100px; width: 40px; text-align:right;" readonly />
+                                    <button type="button" style="width: 20px;" onclick="cartUpdateQuantity(@item.ProductID, @item.Quantity + 1)">+</button>
+                                }
+                            </td>
+                            <td>@item.UnitPrice.ToString("N0")</td>
+                            <td>@item.TotalPrice.ToString("N0")</td>
+                            <td>
+                                <a href="@Url.Action("RemoveFromCart", "Cart", new { id = item.ProductID })">
+                                    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxISEBAQEBAPEBISDxIQEREXEhAPEhISFRcWFhYTFRMYHyggGBolHRgTITEhJSorLi4uFx8zODMtNygtLisBCgoKDg0OGA8OFSsZFRkrKystNysrKys3LSs3LSsrKy0tKzcrLSsrNysrNysrKysrKysrKysrKysrKysrKysrK//AABEIAMMBAwMBIgACEQEDEQH/xAAcAAEAAgIDAQAAAAAAAAAAAAAABwgDBQIEBgH/xABPEAACAQICAwoICgcFCQEAAAAAAQIDBAURBxIhBjE1QVFSkZKy0hMXIlVzdMHCFBUWMlRhcYGUsyMlZJOh0dNTYoKx8EJjhKKjw+Hi8ST/xAAWAQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAZEQEBAAMBAAAAAAAAAAAAAAAAARExQSH/2gAMAwEAAhEDEQA/AJxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADC7la2XFy8WZyrRbySeWe++PL6jAoyUXDV5dvFlygdsGOlLZlyJLPif2GQAAAAAAA8ZpVxy4s7KnWtang6juYU3LVhPyXCo2spJrfiugijxnYr9KX7i27gXCxQK6+M7FfpS/cW3cPSaPN3OIXWI29vcXCnSmqutHwVGGerTnJbYxT30gYTMAYLivq7Ftf+X1hGcHVScXF62es1muXPjR2gAAAAAAAAAAAAAAAAAAAAAAAABirxzW/lHflymUAdOncLPNvVS2KO3pZqN127Gjh9KlVq061WNWq6SVNQzTUXLN60lsyRvasdqlxRTz5Tx+kHcpUxOjRUK0KPgqrqeVBzTWq45bGtu0DVeOez+jXvVof1B457P6Le9Fv/UPMx0TNpP4zs9qz+Y++ffFK/Oln1H3w149L457P6Le9Fv/AFB457P6Le9Fv/UPNeKV+dLPqPvjxSvzpZ9R98HjtbrdIOHYhQjQrUcSpxjVjVTpq1UtZKUcvKk1l5TPI54LyY302B6TxSvzpZ9R98eKV+dLPqPvkHm88F5Mb6bA2e5vG8JsrmndUoYvOdNTSjP4E4PWi4PPVae83xmx8Ur86WfUffHilfnSz6j74PHpfHPZ/Rb3oof1Di9Mtlt//LebVk/Jt9794ec8Ur86WfUffHilfnSz6j75TxvvHBZL5tre58rVBpf9Qyw0zWS2fBr77cqD/wC4ebeiV+dLPqPvnCOid5tfGlnsy26n/uDEe3wLSna3VzRtadvdxnWm4RlJUVFNRctuU2+J8R70iPcdo3nQvbe6V7QrRo1HJxjTlnPyZRyUtZpfOzJcCUAAQAAAAAAAAAAAAAAAAAAAAADr1aCybzeW16uexs7AAqhjeDVrWr4O5o+CnKPhVFunLOEnJKWcW1vxl0HS8HHkj0IknTpbKN9bzSy17TVf+GpN+8RuiNw8HHmroQ8HHmroR9TPoHHwceauhDwceauhHIAcfBx5q6EPBx5q6EcgBx8HHmroQ8HHmroRyAHHwceauhHGdOOW8uhGQyW1LXnCHPnGHWaXtAnbRZhFe0sXSuaLoS+FyqpNwl5DjTSa1W1tafQe6p103lk0+LNZZitTzWS30019xglDJa2TTX+znmtvGVh3AYaNVvY9/fTW80ZgAAAAAAAAAAAAAAAAAAAAAAAAIb0+0/0uHy5adzHqyov3mRS0TLp7pfobGfJWqw60U/cIbI1NPiRNG4nR3h1zh9rcV6FSVWpT1pyVxcQTes182M0lvLeIYLI6NZJYRZN/2L7UgVBO7XDqdtiN3b0IuNKlUhGEXKU2k6cJPypNt7W9872jbBaF5fxt7mDnTdGpNxU503rR1cnrQafGYNJE88Xv3xOrD8qmbfQxwrD1et7oOPQ6StwthZWEri2ozhUVWlFSdavUWUpZPyZyaIlJ+00cFT9PQ7RAIImzclo4w24sLO4q0KkqlW2pVKjVxcxTlKKbeqp5L7iKd1ljToX13QpJxp0q8oQi3KTUVvLWebf3lg9H3BWH+p0ewiBN3vCl/wCtT9gI0JsNz1PWvbKPOvbWPTWgjXm/3AUtbFLCP7TCXUzn7oVZoxVaWe1PJ/wa5GZQVh1ZJxiop+Vnnl/riMtu3q7c883nnsMmqs88tu9mfQAAAAAAAAAAAAAAAAAAAAAAAAI3060s8PoS5t7D+NOqv5EHE/6aKWeE1HzK9CXTNQ94gAjUCx2jekpYTY555Ki9n+KRXEsloy4JsfQvtSBUH6SY5YtfLPeqw/Kpm30McKw9Xre6avSZwvf+lp/k0zYaGm1isMlm/g1bjy5oOJJ00cFT9PQ7RAJPemap+qpJrJuvR2b+XlECAmlmdH3BWH+p0ewiBN3vCl/61P2E96PuCsP9To9hECbveFL/ANan7Ak20J6zRVS1sYs/7rrT6KNT+aPJnutC9LWxWL5ltWn2I+8Gqn8AFYAAAAAAAAAAAAAAAAAAAAAAAAAAB5PSrR1sIvFyRpz6tWEvYVyLM6QKethWILks60urBy9hWYjUCyWjLgmx9C+1IraWS0ZcE2PoX2pAqEtJfC9/6Wn+TTNjodz+NYtbX8Gr5f8AKa7SXwvf+lp/k0zaaGOFoerVvdBx7zTAl8UzlnnJ16Ge3+9yEFE+aaaa+KqjSWfh6HaIABNLOaPuCsP9To9hECbveFL/ANZn7CeNHlRPC8PXGrOj2FtIH3e8KX/rU/YEm2hJI0FUc7+4nzbNx61Sn3SNyVNAdPOtfy5KVvHrSqv3Q1UygArAAAAAAAAAAAAAAAAAAAAAAAHGpNJZsDkDhSqKSzX/AMOYGv3QUde0uoc+2rQ60JIqrF7F9hbetDWjKPLFrpWRUiEcklyLLoDUfSyWjLgmx9C+1IraWS0ZcE2PoX2pEKhLSXwvf+lp/k0zaaGOFoerVvdNXpL4Xv8A0tP8mmbTQxwtD1at7oOJF00cFT9PQ7RADJ/00cFT9PQ7RAIJpZDcBswqwk1nq2lHV4nlqr+BBm7qWeJ37/aZk8bg6WthWG5vYrOhs5fIRBG71frS/wDWZ+wpNtCTHoDpfor6fLVow6sZP3yG2ycNBFLKwuJc69kvuVKl/NkKkoAFZAAAAAAAAAAAAAAAAAAAAAA6lSMs1KSzSfzVtyXKdsAdaEvKcsmlklvbW+XI7J05y1XnLLXe8uKKM9KqsknJNgZSqGLUtS4uIcy4rQ6s5L2Frsyr27GlqYjfx/bK7605S9oWNQWS0ZcE2PoX2pFbSyWjLgmx9C+1Ii1CWkvhe/8AS0/yaZtNDHCsPVq3umr0l8L3/paf5NM2mhjhaHq1b3QcSLpo4Kn6eh2iASftNHBU/T0O0QCCLM6PuCsO9SodhECbvuFL/wBZn7Ce9H3BWHepUOwiBN3vCl/61P2FJt5/7SfNCsNXC4P+0ua8l9erLU90gVlgtFkNTCbRJrWmqs23vJOrUftIV7cHGM095p/ecisgAAAAAAAAAAAAAAAAAAAAAAAOMop76TOqtijBJa/Lyb/Gdwx1aWtltya3mBjt9jcWlnlrZ8pXPSTT1cXv1/voS61KnL2liJpqXzm3q5t5ZvLkSIB0sRyxWu9/Xp0ZZ72f6NR90LHkCdtwO7CwoYbaUa15Qp1IUmpwlLKUXrSeTRBII1Y32728p1sTvK1GcalOdSDhOLzjJKlTTaf2pr7jYaLMSo22Ixq3FWFGmqFWLnJ5LN6uSPIgCZtKm6myucOnSt7qjWqOtSkoRlnLJS2shkACe9xe7LD6OHWNKreUIVKdrShODlk4yUUmn9ZDu7K6hVxC8q0pKdOdxKUJrapRe80aYAwFktw1slhNhlHynaUZ/XnJKT/zK2Sex/YWo3N0dSytIcy1oQ6KcUErPJbXGmknl5T3vuM1s1lllllsa+s+TovPWi9Vvf2ZpmBTcc8pJeVtbWecvYVl3QY6NTWimZAAAAAAAAAAAAAAAAAAAAAAAAAMdWkpb+aa3mtjIF02x/WkXk1nZ0vvynWjn/BE/GsxTc9Z3M1O5tLa4nGOrGVSlTqSUc29VOS3s29n1hYqwj6WUe4fD5Nv4usI8i+DUOl+SZ/kVhnm3D/wtDukXKsgLN/IrDPNuH/haHdHyKwzzbh/4Wh3QZVkBZv5FYZ5tw/8LQ7o+ReGebcP/C0O6DKsgLN/IrDPNuH/AIWh3R8isM824f8AhaHdBlWKr82WW/k8i29vT1YRjzYqPQsjTLcXhu+sNsF/w1Dum9KloYZ0sm5LPlaXH9xmAR0nteaeWfzHxJ81o7UZ7Fm1nvb/AB8hxdKKbllm9/8A0jFSovWU3ks221yf+QO0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//Z" style="max-height:20px;" />
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <hr />
+        </div>
+
+        @* DÒNG 112 *@
+        <div class="col-md-3 cart-section">
+            <div>
+                <strong>Tổng giá trị: &nbsp; <span style="color: red;">@Model.TotalValue().ToString("N0")</span></strong>
+            </div>
+            <div>
+                @Html.ActionLink("Mua hàng", "Checkout", "Order", null, new { @class = "btn btn-danger cart-button" })
+            </div>
+        </div>
+    }
+
+    @* DÒNG 118 *@
+    <div class="col-md-12">
+        @Html.ActionLink("Tiếp tục mua hàng", "Index", "Home", null, new { @class = "btn btn-warning cart-button" })
+    </div>
+</div>

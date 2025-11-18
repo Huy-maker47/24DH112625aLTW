@@ -1,0 +1,35 @@
+﻿@model BE.Models.ViewModel.ProfileInfoVM
+
+@{
+    ViewBag.Title = "Thông tin khách hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Thông tin khách hàng</h2>
+
+<div class="panel panel-default">
+    <div class="panel-heading"><strong>@Model.Username</strong></div>
+    <div class="panel-body">
+        <dl class="dl-horizontal">
+            <dt>Họ và tên</dt>
+            <dd>@Html.DisplayFor(m => m.CustomerName)</dd>
+
+            <dt>Tên đăng nhập</dt>
+            <dd>@Html.DisplayFor(m => m.Username)</dd>
+
+            <dt>Số điện thoại</dt>
+            <dd>@Html.DisplayFor(m => m.CustomerPhone)</dd>
+
+            <dt>Email</dt>
+            <dd>@Html.DisplayFor(m => m.CustomerEmail)</dd>
+
+            <dt>Địa chỉ</dt>
+            <dd>@Html.DisplayFor(m => m.CustomerAddress)</dd>
+        </dl>
+    </div>
+
+    <div class="panel-footer">
+        @Html.ActionLink("Cập nhật", "Index", "Account", null, new { @class = "btn btn-primary" })
+        @Html.ActionLink("Quay lại Trang chủ", "Index", "Home", null, new { @class = "btn btn-default" })
+    </div>
+</div>

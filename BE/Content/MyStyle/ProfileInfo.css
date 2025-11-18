@@ -1,0 +1,155 @@
+﻿body {
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #f5f7fa;
+    color: #333;
+    line-height: 1.4;
+    margin: 0;
+    padding: 0;
+}
+
+/* Profile page styles */
+.profile-container {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 16px;
+}
+
+.profile-panel {
+    background: #fff;
+    border: 1px solid #e1e1e1;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    background: linear-gradient(90deg,#f7f9fc,#fff);
+    border-bottom: 1px solid #eee;
+}
+
+.profile-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(180deg,#e9ecef,#dfe6ea);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: #556;
+    margin-right: 16px;
+    flex: 0 0 72px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04) inset;
+}
+
+.profile-header .username {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+}
+
+.profile-sub {
+    color: #666;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.profile-body {
+    padding: 18px;
+}
+
+    .profile-body dl {
+        margin: 0;
+    }
+
+    .profile-body dt {
+        font-weight: 600;
+        color: #555;
+        width: 180px;
+        float: left;
+        clear: left;
+    }
+
+    .profile-body dd {
+        margin-left: 190px;
+        margin-bottom: 12px;
+        color: #333;
+    }
+
+    /* Small helper for empty values */
+    .profile-body .empty {
+        color: #999;
+        font-style: italic;
+    }
+
+/* Actions */
+.profile-actions {
+    padding: 12px 18px;
+    border-top: 1px solid #f1f1f1;
+    text-align: right;
+    background: #fafafa;
+}
+
+    .profile-actions .btn {
+        display: inline-block;
+        min-width: 120px;
+        margin-left: 8px;
+        padding: 8px 14px;
+        border-radius: 4px;
+        text-decoration: none;
+        border: 1px solid transparent;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    /* Primary / secondary buttons */
+    .profile-actions .btn-primary {
+        background: #007bff;
+        color: #fff;
+        border-color: #007bff;
+    }
+
+    .profile-actions .btn-default {
+        background: #fff;
+        color: #333;
+        border-color: #ddd;
+    }
+
+/* Responsive */
+@media (max-width: 600px) {
+    .profile-body dt,
+    .profile-body dd {
+        float: none;
+        width: auto;
+        margin-left: 0;
+    }
+
+    .profile-avatar {
+        width: 56px;
+        height: 56px;
+        font-size: 20px;
+        flex: 0 0 56px;
+        margin-right: 12px;
+    }
+
+    .profile-header {
+        padding: 12px;
+    }
+
+    .profile-body {
+        padding: 12px;
+    }
+
+    .profile-actions {
+        padding: 10px 12px;
+        text-align: center;
+    }
+
+        .profile-actions .btn {
+            min-width: 100px;
+            margin: 6px 4px;
+        }
+}

@@ -1,0 +1,129 @@
+﻿@model BE.Models.ViewModel.ProductDetailVM
+@{
+    ViewBag.Title = "ProductDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    @*@using PagedList.Mvc*@
+}
+@*<link href="~/Content/MyStyle/ProductDetail.css" rel="stylesheet" />*@
+
+<head>
+    <style>
+        .pro {
+            padding: 50px 10px 50px 10px;
+            background-color: ghostwhite;
+        }
+
+        .pro-section {
+            background-color: white;
+            border: 1px groove #ffffff;
+            border-radius: 10px;
+            /*padding: 5px;*/ /**/
+            margin: 10px;
+        }
+
+            .pro-section img {
+                max-height: 250px;
+                max-width: 200px;
+                padding: 5px;
+            }
+
+        .pro-price {
+            font-weight: bolder;
+            font-size: larger;
+            color: red;
+        }
+
+        .pro-sale {
+            font-weight: lighter;
+        }
+    </style>
+</head>
+
+
+
+
+
+
+
+<div class="container-fluid pro">
+    <div class="div-horizontal">
+        <div class="col-md-3 pro-section">
+            <h4>Ảnh sản phẩm</h4>
+            <img src="@Model.product.ProductImage" />
+        </div>
+
+        <div class="col-md-5 pro-section">
+            <div>
+                <h4><strong>@Html.DisplayFor(model => Model.product.ProductName)</strong></h4>
+                <p class="pro-sale">Đã bán:&nbsp;@Model.product.OrderDetail.Count</p>
+                <p class="pro-price">Giá:&nbsp;@Model.product.ProductPrice.ToString("C")₫</p>
+                <p>Tủ sách:&nbsp;@Model.product.Category.CategoryName</p>
+                <hr />
+                <h5><strong>Mô tả</strong></h5>
+                <p>@Model.product.ProductDescription</p>
+                <hr />
+            </div>
+
+            <div class="col-md-12">
+                @Html.Partial("_PVRelatedProduct", Model)
+            </div>
+        </div>
+
+        <div class="col-md-3 pro-section">
+            <div class="form-group">
+                @using (Html.BeginForm("ProductDetails", "Home", FormMethod.Get))
+                {
+                    <h4><strong>Số lượng</strong></h4>
+                    <p>
+                        @Html.TextBoxFor(model => Model.quantity, new
+                           { @class = "form-control", @type = "number", @min = 1, id = "quantityInput", @data_price = Model.product.ProductPrice.ToString(System.Globalization.CultureInfo.InvariantCulture) })
+                    </p>
+
+                    <h4><strong>Tạm tính</strong></h4>
+                    <p id="estimatedValueDisplay">@((Model.product.ProductPrice * Model.quantity).ToString("N0"))₫</p>
+
+                    <p>
+                        @Html.ActionLink("Thêm vào giỏ hàng", "AddToCart", "Cart",
+                           new { id = Model.product.ProductID, quantity = Model.quantity },
+                           new { @class = "btn btn-info" })
+                    </p>
+                }
+                <hr />
+            </div>
+            <div class="col-md-12">
+                @Html.Partial("_PVTopProduct", Model)
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts {
+    <script>
+        (function () {
+            var qtyInput = document.getElementById('quantityInput');
+            var estDisplay = document.getElementById('estimatedValueDisplay');
+            if (!qtyInput || !estDisplay) return;
+
+            // price rendered invariant so parseFloat works reliably
+            var price = parseFloat(qtyInput.getAttribute('data-price')) || 0;
+
+            function update() {
+                var qty = parseInt(qtyInput.value, 10) || 1;
+                if (qty < 1) qty = 1;
+                qtyInput.value = qty;
+                var total = price * qty;
+
+                // format for Vietnam (thousand separators) and append currency symbol
+                try {
+                    estDisplay.textContent = new Intl.NumberFormat('vi-VN').format(total) + '₫';
+                } catch (e) {
+                    // fallback simple formatting
+                    estDisplay.textContent = Math.round(total).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + '₫';
+                }
+            }
+
+            qtyInput.addEventListener('input', update);
+            qtyInput.addEventListener('change', update);
+            update();
+        })();
+    </script>
+}

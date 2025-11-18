@@ -1,0 +1,85 @@
+﻿@model BE.Models.ViewModel.HomeProductVM
+
+@{
+    ViewBag.Title = "Customer Home Page";
+    <link rel="stylesheet" type="text/css" href="~/Content/MyStyle/CustomerHome.css" />
+    
+    
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .banner {
+        background-image: url('https://cdn1.fahasa.com/media/magentothem/banner7/CTT11_2511_840x320_1.png');
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: cover;
+        position: relative;
+        color: #fff;
+        min-height: 320px;
+        display: flex;
+        align-items: center;
+    }
+
+        .banner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.18);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+    .banner-container {
+        position: relative;
+        z-index: 2;
+        padding: 40px 20px;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .btnBanner {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 10px 18px;
+        background: #007bff;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 4px;
+    }
+</style>
+
+
+
+
+@* PHẦN BANNER *@
+<section class="container-fluid banner">
+    <div class="banner-container">
+        <h2>Chào mừng đến trang web Fahasa</h2>
+        <p>Mua sắm trực tuyến với hàng ngàn sản phẩm đa dạng và chất lượng</p>
+        <a href="#" class="btnBanner">Bắt đầu mua sắm</a>
+    </div>
+</section>
+
+@* PHẦN TÌM KIẾM SẢN PHẨM *@
+<section class="container-fluid searchProd">
+    <h2>Tìm kiếm sản phẩm</h2>
+    @using (Html.BeginForm("Index", "Home", FormMethod.Get))
+    {
+        <div class="form-group search-container">
+            @Html.TextBoxFor(m => m.SearchTerm, new
+            {
+                @class = "search-input",
+                placeholder = "Nhập tên, mô tả hoặc chủng loại sản phẩm"
+            })
+            <button type="submit" class="search-button">Tìm kiếm</button>
+        </div>
+    }
+</section>
+
+<hr />
+
+@* PHẦN SẢN PHẨM NỔI BẬT *@
+@Html.Partial("PVFeatureProduct", Model)
+
+@* PHẦN SẢN PHẨM MỚI *@
+@Html.Partial("PVNewProduct", Model)

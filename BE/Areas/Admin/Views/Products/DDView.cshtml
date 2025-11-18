@@ -1,0 +1,40 @@
+﻿@model BE.Models.Product
+
+<div class="container-fluid">
+    <div class="row product-detail">
+        <div class="col-md-4 text-center">
+            <img src="@Url.Content(Model?.ProductImage ?? "~/Content/images/no-image.png")"
+                 alt="@Model?.ProductName"
+                 class="img-responsive img-thumbnail" />
+        </div>
+
+        <div class="col-md-8">
+            <dl class="dl-horizontal">
+                <dt>Tên sản phẩm</dt>
+                <dd>@Html.DisplayFor(m => m.ProductName)</dd>
+
+                <dt>Mô tả</dt>
+                <dd>@Html.DisplayFor(m => m.ProductDescription)</dd>
+
+                <dt>Đơn giá</dt>
+                <dd>@Html.DisplayFor(m => m.ProductPrice)</dd>
+
+                <dt>Danh mục</dt>
+                <dd>@Html.DisplayFor(m => m.Category.CategoryName)</dd>
+            </dl>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* small local tweaks, move to site stylesheet if preferred */
+    .product-detail .img-responsive {
+        max-height: 300px;
+        width: auto;
+        margin: 0 auto;
+    }
+
+    .product-detail dl {
+        margin-top: 10px;
+    }
+</style>

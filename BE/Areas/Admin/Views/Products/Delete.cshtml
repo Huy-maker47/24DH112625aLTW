@@ -1,0 +1,31 @@
+﻿@model BE.Models.Product
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+<h2 class="bg-success">XÓA SẢN PHẨM</h2>
+<div class="bg-danger">Bạn thực sự muốn xóa sản phẩm này à ?</div>
+<style>
+    img {
+        height: 150px;
+        max-width: 150px;
+    }
+</style>
+@Html.Partial("DDView", Model)
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.ProductID)
+
+    <div class="row" style="margin-top:15px;">
+        <div class="col-md-4"></div> <!-- keep buttons aligned under the right column -->
+        <div class="col-md-8">
+            <div class="form-group">
+                @*@Html.ActionLink("Xóa", "Delete", new { id = Model.ProductID }, new { @class = "btn btn-primary" })*@
+                <input type="submit" value="Xóa" class="btn btn-primary" />
+                @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-primary" })
+            </div>
+        </div>
+    </div>
+}

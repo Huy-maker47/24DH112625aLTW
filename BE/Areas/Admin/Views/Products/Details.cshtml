@@ -1,0 +1,31 @@
+﻿@model BE.Models.Product
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+<h2 class="bg-success ">CHI TIẾT SẢN PHẨM</h2>
+
+<style>
+    img {
+        height: 150px;
+        max-width: 150px;
+    }
+</style>
+
+<div container-fluid>
+    @Html.Partial("DDView", Model)
+    <div class="row" style="margin-top:15px;">
+        <div class="col-md-4"></div> <!-- empty column to align buttons under the details column -->
+        <div class="col-md-8">
+            <div class="form-group">
+                <div>
+                    @Html.ActionLink("Sửa", "Edit", new { id = Model.ProductID },
+                        new { @class = "btn btn-primary btn-sm" })
+                    @Html.ActionLink("Quay lại danh sách", "Index", null,
+                        new { @class = "btn btn-primary btn-sm" })
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
